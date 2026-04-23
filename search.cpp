@@ -70,5 +70,5 @@ void bfs()
 			//Q.push(状态); //维护某些必要信息 
 		//}
 	//} 
-//} 
+//} zheshibdfsdemoban
 }
