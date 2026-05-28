@@ -168,3 +168,623 @@ void SegTree_()//记得初始化arr数组
       }
    };
 }
+///////////////////////////////链表
+typedef int Elemtype;
+typedef struct node{
+	Elemtype data;
+	struct node* next;
+}node;
+//初始化
+node* initlist()
+{
+	node* head = (node*)malloc(sizeof(node));
+	head->data = 0;
+	head->next = NULL;
+	return head;
+}
+//头插法 每次把元素插在头节点的后面
+int inserthead(node* L, Elemtype a)
+{
+	node* p = (node*)malloc(sizeof(node));//开辟P节点
+	p->data = a;//p的数据域为a
+	p->next = L->next;//p指针域为L指针域，就是把头节点指向的地址赋给p指向的地址
+	L->next = p;//L的指针域指向p
+	return 0;
+}
+//遍历
+void listnode(node* L)
+{
+	node* p = L->next;
+	while (p != NULL)
+	{
+		printf("%d\n", p->data);
+		p = p->next;
+	}
+	printf("\n");
+}
+//尾插法
+node* gettail(node*L)
+{
+	node* p = L;
+	while (p->next != NULL)
+	{
+		p = p->next;
+	}
+	return p;//用一个循环来找到尾节点
+}
+node* inserttail(node* tail, Elemtype a)
+{
+	node* p = (node*)malloc(sizeof(node));
+	p->data = a;//把a赋给p的数据域
+	tail->next = p;//令尾节点指向新节点p
+	p->next = NULL;//令p的指针域为空，成为新的尾节点
+	return p;
+}
+//指定位置插入元素
+int insertnode(node* L, int pos, Elemtype a)
+{
+	node* p = L;
+	int i = 0;
+	while (i < pos - 1)
+	{
+		p = p->next;
+		i++;
+		if (p == NULL)
+		{
+			return 0;
+		}
+	}//通过循环找到目标位置的前置节点
+	node* q = (node*)malloc(sizeof(node));
+	q->data = a;
+	q->next = p->next;//新节点q要指向p原来指向的节点
+	p->next = q;//p节点指向新节点q完成插入元素
+	return 1;
+}
+//删除节点
+int deletenode(node*L,int pos)
+{
+	node* p = L;
+	int i = 0;
+	while (i < pos - 1)
+	{
+		p = p->next;
+		i++;
+		if (p == NULL)
+		{
+			return 0;
+		}
+	}//找到目标位置的前置节点
+	if (p->next == NULL)
+	{
+		printf("删除位置错误\n");
+		return 0;
+	}
+	node* q = p->next;//p指向q
+	p->next = q->next;//p指向q原来指向的节点，整个链表不再链接p
+	free(q);
+	return 1;
+}
+//获取链表长度
+int listlength(node* L)
+{
+	node* p = L->next;
+	int len = 0;
+	while (p != NULL)
+	{
+		p = p->next;
+		len++;
+	}
+	return len;
+}
+//释放链表，但是保留头节点
+void freelist(node* L)
+{
+	node* p = L->next;
+	node* q;
+	while (p != NULL)
+	{
+		q = p->next;
+		free(p);
+		p = q;
+	}
+	L->next = NULL;
+}
+
+/////////////////////顺序表
+#define MAXSIZE 100
+typedef struct Seqlist {
+	int data[MAXSIZE];
+	int length;
+}Seqlist;//顺序表定义
+//顺序表的初始化
+void initlist(Seqlist*L)
+{
+	L->length = 0;
+}
+//尾部添加元素
+ int addElem(Seqlist* L, Elemtype a)
+{
+	if (L->length >=MAXSIZE)
+	{
+		printf("顺序表已经满了");
+		return 0;
+	}
+	L->data[L->length] = a;
+	L->length++;
+	return 1;
+};
+ //遍历
+ int listElem(Seqlist*L)
+ {
+	 for (int i = 0; i < L -> length; i++)
+	 {
+		 printf("%d", L->data[i]);
+	 }
+	 return 1;
+ }
+//冒泡排序
+ void bubble_sort(Seqlist* L, int sz)
+{
+	int i = 0;
+	for (i = 0; i < L->length; i++)
+	{
+		int flag = 1;
+		for (int j = 0; j < L->length - i-1; j++)
+		{
+			if (L->data[j] > L->data[j + 1])
+			{
+				int tmp = L->data[j];
+				L->data[j] = L->data[j + 1];
+				L->data[j + 1] = tmp;
+				flag = 0;
+			}
+		}
+		if (flag == 1)
+		{
+			break;
+		}
+	}
+}
+ //获取顺序表长度
+ int get_length(Seqlist*L)
+ {
+	 int t = L->length;
+	 return t;
+ }
+ //将一个数插入一个递增的顺序表中
+ int insertlist(Seqlist* L, Elemtype x)
+ {
+	 if (L->length >= MAXSIZE)
+	 {
+		 printf("顺序表满了");
+			 return 0;
+	 }
+	 int i;
+	 for ( i = 0; i < L->length; i++)
+	 {
+		 if (L->data[i] > x)
+		 {
+			 break;
+		 }
+	 }
+	 for (int j = L->length; j > i; j--)
+	 {
+		 L->data[j] = L->data[j - 1];
+	 }
+	 L->data[i] = x;
+	 L->length++;
+ }
+ //将顺序表中的元素排序且插入一个数使其仍然排序不变
+ void bubble_insert(Seqlist*L,Elemtype x)
+ {
+	 bubble_sort(L, get_length(L));
+	 insertlist(L, x);
+ }
+ /// @brief //////////////////////////////////////////////栈
+ typedef struct stackt{
+	int data[MAXSIZE];
+	int top;
+}stack;
+//栈初始化
+void initstack(stackt* S)
+{
+	S->top = -1;
+}
+//判断是否为空
+int isEmpty(stackt*S)
+{
+	if (S->top == -1)
+	{
+		printf("空的");
+			return 1;
+	}
+	else return 0;
+}
+//进栈
+int push(stackt* S,Elemtype a)
+{
+	if (S->top > MAXSIZE - 1)
+	{
+		printf("满了");
+		return 0;
+	}
+	S->top++;
+	S->data[S->top] = a;
+	return 1;
+}
+//出栈
+int pop(stackt* S,Elemtype*b)
+{
+	if (S->top == -1)
+	{
+		printf("空的");
+		return 0;
+	}
+	*b = S->data[S->top];
+	S->top--;
+	return 1;//所谓删除数据并非真的删除，只是覆盖
+}
+//获取栈顶元素
+int get_top(stackt* S, Elemtype* e)
+{
+	if (S->top == -1)
+	{
+		printf("空的");
+		return 0;
+	}
+	*e = S->data[S->top];
+	printf("%d", S->data[S->top]);
+	return 1;
+}
+
+/// @brief /////////////////////////////////////链栈
+typedef struct stackl {
+	Elemtype data;
+	struct stackl* next;
+};
+//初始化
+stackl* initstack()
+{
+	stackl* s = (stackl*)malloc(sizeof(stackl));
+	s->data = 0;
+	s->next = NULL;
+	return s;
+}
+//判断是否为空
+int isEmpty(stackl*s)
+{
+	if (s->next == NULL)
+	{
+		printf("是空的");
+		return 1;
+	}
+	else return 0;
+}
+//进栈
+int push(stackl* s, Elemtype a)
+{
+	stackl* p = (stackl*)malloc(sizeof(stackl));
+	p->data = a;
+	p->next = s->next;
+	s->next = p;
+	return 1;
+}
+//出栈
+int pop(stackl* s, Elemtype*e)
+{
+	if (s->next == NULL)
+	{
+		printf("空的");
+		return 0;
+	}
+	*e = s->next->data;
+	stackl* q = s->next;
+	s->next = q->next;
+	free(q);
+	return 1;
+}
+//获取栈顶元素
+int get_top(stackl*s,Elemtype*e)
+{
+	if (s->next == NULL)
+	{
+		printf("empty");
+		return 0;
+	}
+	*e = s->next->data;
+	printf("%d", *e);
+	return 1;
+} 
+/// @brief ///////////////////////////////////////////////////队列
+typedef struct queuet {
+	Elemtype data[MAXSIZE];
+	int front;
+	int rear;
+}queuet;
+//初始化
+void initqueue(queuet* q)
+{
+	q->front = 0;
+	q->rear = 0;
+}
+//判断是否为空
+int isEmpty(queuet* q)
+{
+	if (q->front == q->rear)
+	{
+		printf("空的\n");
+		return 1;
+	}
+	else return 0;
+}
+//出队
+int dequeue(queuet* q)
+{
+	if (q->front == q->rear)
+	{
+		printf("空的\n");
+		return 0;
+	}
+	int a = q->data[q->front];
+	q->front++;
+	return a;
+}
+//队尾满了。调整队列
+int queuefull(queuet* q)
+{
+	if (q->front > 0)
+	{
+		int step = q->front;
+		for (int i = q->front; i <= q->rear; ++i)
+		{
+			q->data[i - step] = q->data[i];
+			q->front = 0;
+			q->rear = q->rear - step;
+			return 1;//意义是当队尾达到上限而队头由于元素出队而使得队列未满时，将对头调整至头使得空的位置在尾部
+		}
+	}
+	else 
+	{
+		printf("确实满了");
+		return 0;
+	}
+}
+//入队
+int equeue(queuet* q,Elemtype a)
+{
+	if (q->rear > MAXSIZE)
+	{
+		if (!queuefull(q))
+		{
+			return 0;
+		}
+	}
+	q->data[q->rear] = a;
+	q->rear++;
+	return 1;
+}
+//获取队头元素
+int gethead(queuet* q, Elemtype *a)
+{
+	if (q->front == q->rear)
+	{
+		printf("空的\n");
+		return 0;
+	}
+	*a = q->data[q->front];
+	printf("%d", q->data[q->front]);
+	return 1;
+}
+
+/// @brief //////////////////////////////////循环队列
+typedef struct queues {
+	int data[MAXSIZE];
+	int front;
+	int rear;
+}queues;
+void initqueue(queues* q)
+{
+	q->front = 0;
+	q->rear = 0;
+}
+//入队
+int equeue(queues* q,Elemtype a)
+{
+	if ((q->rear + 1) % MAXSIZE == q->front)
+	{
+		printf("满了");
+		return 0;
+
+	}
+	q->data[q->rear] = a;
+	q->rear = (q->rear + 1) % MAXSIZE;
+}
+//出队
+int dqueue(queues* q, Elemtype* a)
+{
+	if (q->front == q->rear)
+	{
+		printf("空的");
+		return 0;
+	}
+	*a = q->data[q->front];
+	q->front = (q->front + 1) % MAXSIZE;
+}
+//打印队头元素
+int print_front(queues* q)
+{
+	printf("%d", q->data[q->front]);
+	return 1;
+}
+
+
+/// @brief //////////////////////////////////////链式队列
+typedef struct queuenode {
+	Elemtype data;
+	struct queuenode* next;
+}queuenode;
+typedef struct queuel {
+	queuenode* front;
+	queuenode* rear;
+};
+//初始化
+queuel* initqueue()
+{
+	queuel* q = (queuel*)malloc(sizeof(queuel));
+	queuenode* node = (queuenode*)malloc(sizeof(queuenode));
+	node->data = 0;
+	node->next = NULL;
+	q->front = node;
+	q->rear = node;
+	return q;
+}
+//判断是否为空
+int isEmpty(queuel* q)
+{
+	if (q->front == q->rear)
+	{
+		printf("空的");
+		return 1;
+	}
+	else {
+		return 0;
+	}
+}
+//入队
+void equeue(queuel* q, Elemtype a)
+{
+	queuenode* node = (queuenode*)malloc(sizeof(queuenode));
+	node->data = a;
+	node->next = NULL;
+	q->rear->next = node;
+	q->rear = node;
+
+}
+//出队
+int dequeue(queuel* q, Elemtype* a)
+{
+	queuenode* node = q->front->next;
+	*a = node->data;
+	q->front->next = node->next;
+	if (q->rear == node)
+	{
+		q->rear = q->front;
+		free(node);
+		return 1;
+	}
+}
+//获取队头
+int gethead(queuel* q)
+{
+	if (isEmpty(q))
+	{
+		printf("空的\n");
+		return 0;
+	}
+	printf("%d", q->front->next->data);
+}
+
+/// @brief /////////////////////////////////////二叉树
+typedef char Elemtypes;
+typedef struct treenode {
+	Elemtypes data;
+	treenode* lchild;
+	treenode* rchild;
+};
+//创建根节点
+treenode* root_char(Elemtypes a)
+{
+	treenode* root = (treenode*)malloc(sizeof(treenode));
+	root->data = a;
+	root->lchild = NULL;
+	root->rchild = NULL;
+	return root;
+}
+//给二叉树的左孩子赋值
+treenode*left_char(treenode*root,Elemtypes a)
+{
+	treenode* t = (treenode*)malloc(sizeof(treenode));
+	t->data = a;
+	root->lchild = t;
+	t->lchild = NULL;
+	t->rchild = NULL;
+	return t;
+}
+//给右孩子赋值
+treenode* right_char(treenode* root, Elemtypes a)
+{
+	treenode* t = (treenode*)malloc(sizeof(treenode));
+	t->data = a;
+	root->rchild = t;
+	t->lchild = NULL;
+	t->rchild = NULL;
+	return t;
+}
+//前序遍历
+void preorder(treenode* root)
+{
+	if (root == NULL)
+	{
+		return;
+	}
+	printf("%c", root->data);
+	preorder(root->lchild);
+	preorder(root->rchild);
+}
+//中序遍历
+void inorder(treenode* root)
+{
+	if (root == NULL)
+	{
+		return;
+	}
+	inorder(root->lchild);
+	printf("%c", root->data);
+	inorder(root->rchild);
+}
+//后序遍历
+void lastorder(treenode* root)
+{
+	if (root == NULL)
+	{
+		return;
+	}
+	lastorder(root->lchild);
+	lastorder(root->rchild);
+	printf("%c", root->data);
+}
+//线索二叉树
+typedef struct threadnode {
+	Elemtypes data;
+	struct threadnode* lchild;
+	struct threadnode* rchild;
+	int ltag;
+	int rtag;
+};
+//创建树
+char str[] = "ABDH##I##EJ###CF##G##";
+int idx = 0;
+threadnode prev;
+void create_tree(threadnode* t)
+{
+	Elemtypes ch;
+	ch = str[idx++];
+	if (ch == '#')
+	{
+		t = NULL;
+	}
+	else {
+		t = (threadnode*)malloc(sizeof(threadnode));
+		t->data = ch;
+		create_tree(t->lchild);
+		if (t->lchild != NULL)
+		{
+			t->ltag = 0;
+		}
+		create_tree(t->rchild);
+		if (t->rchild != NULL)
+		{
+			t->rtag = 0;
+		}
+	}
+}
